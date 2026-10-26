@@ -1,0 +1,195 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "swap",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "x",
+     "type": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "y",
+     "type": "int"
+    }
+   ],
+   "ensures": {
+    "node": "Logic",
+    "op": "and",
+    "left": {
+     "node": "Compare",
+     "op": "==",
+     "left": {
+      "node": "Var",
+      "name": "x"
+     },
+     "right": {
+      "node": "Var",
+      "name": "b"
+     }
+    },
+    "right": {
+     "node": "Compare",
+     "op": "==",
+     "left": {
+      "node": "Var",
+      "name": "y"
+     },
+     "right": {
+      "node": "Var",
+      "name": "a"
+     }
+    }
+   },
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "x"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "b"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "y"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "a"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "node": "Function",
+   "name": "twice",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "p",
+     "type": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "q",
+     "type": "int"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "p"
+       },
+       {
+        "node": "Var",
+        "name": "q"
+       }
+      ],
+      "value": {
+       "node": "Call",
+       "name": "swap",
+       "args": [
+        {
+         "node": "Var",
+         "name": "a"
+        },
+        {
+         "node": "Var",
+         "name": "b"
+        }
+       ]
+      }
+     },
+     {
+      "node": "Assert",
+      "pred": {
+       "node": "Logic",
+       "op": "and",
+       "left": {
+        "node": "Compare",
+        "op": "==",
+        "left": {
+         "node": "Var",
+         "name": "p"
+        },
+        "right": {
+         "node": "Var",
+         "name": "b"
+        }
+       },
+       "right": {
+        "node": "Compare",
+        "op": "==",
+        "left": {
+         "node": "Var",
+         "name": "q"
+        },
+        "right": {
+         "node": "Var",
+         "name": "a"
+        }
+       }
+      }
+     },
+     {
+      "node": "Assume",
+      "pred": {
+       "node": "BoolLit",
+       "value": true
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+// Sum of the first n elements of an array
+sum(a: int[], n: int)
+requires n >= 0 and n <= length(a)
+returns s: int
+ensures true
+uses i
+{
+  s = 0;
+  i = 0;
+  while (i < n)
+  invariant i >= 0 and i <= n
+  {
+    s = s + a[i];
+    i = i + 1;
+  }
+}

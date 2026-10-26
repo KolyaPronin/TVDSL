@@ -1,0 +1,6 @@
+f() returns r: int {
+  r = ;
+  r = 1;
+  r = (2;
+}
+g() returns s: int { s = 0; }

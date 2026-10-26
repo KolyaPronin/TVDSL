@@ -1,0 +1,23 @@
+inRange(x: int, n: int) => x >= 0 and x < n
+
+sorted(a: int[], n: int) =>
+  forall(i: int | not (i >= 0 and i < n - 1) or a[i] <= a[i + 1])
+
+find(a: int[], n: int, key: int)
+requires n >= 0 and n <= length(a) and sorted(a, n)
+returns idx: int
+ensures idx == -1 or inRange(idx, n)
+uses lo, hi, mid
+{
+  lo = 0;
+  hi = n - 1;
+  idx = -1;
+  while (lo <= hi and idx == -1)
+  invariant lo >= 0 and hi < n
+  {
+    mid = lo + (hi - lo) / 2;
+    if (a[mid] == key) idx = mid;
+    else if (a[mid] < key) lo = mid + 1;
+    else hi = mid - 1;
+  }
+}

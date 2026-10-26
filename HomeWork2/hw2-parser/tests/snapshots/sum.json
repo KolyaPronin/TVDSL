@@ -1,0 +1,201 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "sum",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]"
+    },
+    {
+     "node": "VarDef",
+     "name": "n",
+     "type": "int"
+    }
+   ],
+   "requires": {
+    "node": "Logic",
+    "op": "and",
+    "left": {
+     "node": "Compare",
+     "op": ">=",
+     "left": {
+      "node": "Var",
+      "name": "n"
+     },
+     "right": {
+      "node": "Num",
+      "value": 0
+     }
+    },
+    "right": {
+     "node": "Compare",
+     "op": "<=",
+     "left": {
+      "node": "Var",
+      "name": "n"
+     },
+     "right": {
+      "node": "Call",
+      "name": "length",
+      "args": [
+       {
+        "node": "Var",
+        "name": "a"
+       }
+      ]
+     }
+    }
+   },
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "s",
+     "type": "int"
+    }
+   ],
+   "ensures": {
+    "node": "BoolLit",
+    "value": true
+   },
+   "uses": [
+    {
+     "node": "LocalVarDef",
+     "name": "i",
+     "type": null
+    }
+   ],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "s"
+       }
+      ],
+      "value": {
+       "node": "Num",
+       "value": 0
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "i"
+       }
+      ],
+      "value": {
+       "node": "Num",
+       "value": 0
+      }
+     },
+     {
+      "node": "While",
+      "cond": {
+       "node": "Compare",
+       "op": "<",
+       "left": {
+        "node": "Var",
+        "name": "i"
+       },
+       "right": {
+        "node": "Var",
+        "name": "n"
+       }
+      },
+      "invariant": {
+       "node": "Logic",
+       "op": "and",
+       "left": {
+        "node": "Compare",
+        "op": ">=",
+        "left": {
+         "node": "Var",
+         "name": "i"
+        },
+        "right": {
+         "node": "Num",
+         "value": 0
+        }
+       },
+       "right": {
+        "node": "Compare",
+        "op": "<=",
+        "left": {
+         "node": "Var",
+         "name": "i"
+        },
+        "right": {
+         "node": "Var",
+         "name": "n"
+        }
+       }
+      },
+      "body": {
+       "node": "Block",
+       "statements": [
+        {
+         "node": "Assign",
+         "targets": [
+          {
+           "node": "Var",
+           "name": "s"
+          }
+         ],
+         "value": {
+          "node": "BinOp",
+          "op": "+",
+          "left": {
+           "node": "Var",
+           "name": "s"
+          },
+          "right": {
+           "node": "Index",
+           "base": {
+            "node": "Var",
+            "name": "a"
+           },
+           "index": {
+            "node": "Var",
+            "name": "i"
+           }
+          }
+         }
+        },
+        {
+         "node": "Assign",
+         "targets": [
+          {
+           "node": "Var",
+           "name": "i"
+          }
+         ],
+         "value": {
+          "node": "BinOp",
+          "op": "+",
+          "left": {
+           "node": "Var",
+           "name": "i"
+          },
+          "right": {
+           "node": "Num",
+           "value": 1
+          }
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

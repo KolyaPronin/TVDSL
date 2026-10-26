@@ -1,0 +1,12 @@
+// b[0] = ... is sugar for b = set(b, 0, ...)
+swapFirstTwo(a: int[])
+requires length(a) >= 2
+returns b: int[]
+ensures b[0] == a[1] and b[1] == a[0]
+uses t
+{
+  b = a;
+  t = b[0];
+  b[0] = b[1];
+  b[1] = t;
+}

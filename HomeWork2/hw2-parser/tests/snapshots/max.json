@@ -1,0 +1,136 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "max",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "m",
+     "type": "int"
+    }
+   ],
+   "ensures": {
+    "node": "Logic",
+    "op": "and",
+    "left": {
+     "node": "Logic",
+     "op": "and",
+     "left": {
+      "node": "Compare",
+      "op": ">=",
+      "left": {
+       "node": "Var",
+       "name": "m"
+      },
+      "right": {
+       "node": "Var",
+       "name": "a"
+      }
+     },
+     "right": {
+      "node": "Compare",
+      "op": ">=",
+      "left": {
+       "node": "Var",
+       "name": "m"
+      },
+      "right": {
+       "node": "Var",
+       "name": "b"
+      }
+     }
+    },
+    "right": {
+     "node": "Logic",
+     "op": "or",
+     "left": {
+      "node": "Compare",
+      "op": "==",
+      "left": {
+       "node": "Var",
+       "name": "m"
+      },
+      "right": {
+       "node": "Var",
+       "name": "a"
+      }
+     },
+     "right": {
+      "node": "Compare",
+      "op": "==",
+      "left": {
+       "node": "Var",
+       "name": "m"
+      },
+      "right": {
+       "node": "Var",
+       "name": "b"
+      }
+     }
+    }
+   },
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "If",
+      "cond": {
+       "node": "Compare",
+       "op": ">",
+       "left": {
+        "node": "Var",
+        "name": "a"
+       },
+       "right": {
+        "node": "Var",
+        "name": "b"
+       }
+      },
+      "then_branch": {
+       "node": "Assign",
+       "targets": [
+        {
+         "node": "Var",
+         "name": "m"
+        }
+       ],
+       "value": {
+        "node": "Var",
+        "name": "a"
+       }
+      },
+      "else_branch": {
+       "node": "Assign",
+       "targets": [
+        {
+         "node": "Var",
+         "name": "m"
+        }
+       ],
+       "value": {
+        "node": "Var",
+        "name": "b"
+       }
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

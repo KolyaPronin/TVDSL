@@ -1,0 +1,185 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "swapFirstTwo",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]"
+    }
+   ],
+   "requires": {
+    "node": "Compare",
+    "op": ">=",
+    "left": {
+     "node": "Call",
+     "name": "length",
+     "args": [
+      {
+       "node": "Var",
+       "name": "a"
+      }
+     ]
+    },
+    "right": {
+     "node": "Num",
+     "value": 2
+    }
+   },
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int[]"
+    }
+   ],
+   "ensures": {
+    "node": "Logic",
+    "op": "and",
+    "left": {
+     "node": "Compare",
+     "op": "==",
+     "left": {
+      "node": "Index",
+      "base": {
+       "node": "Var",
+       "name": "b"
+      },
+      "index": {
+       "node": "Num",
+       "value": 0
+      }
+     },
+     "right": {
+      "node": "Index",
+      "base": {
+       "node": "Var",
+       "name": "a"
+      },
+      "index": {
+       "node": "Num",
+       "value": 1
+      }
+     }
+    },
+    "right": {
+     "node": "Compare",
+     "op": "==",
+     "left": {
+      "node": "Index",
+      "base": {
+       "node": "Var",
+       "name": "b"
+      },
+      "index": {
+       "node": "Num",
+       "value": 1
+      }
+     },
+     "right": {
+      "node": "Index",
+      "base": {
+       "node": "Var",
+       "name": "a"
+      },
+      "index": {
+       "node": "Num",
+       "value": 0
+      }
+     }
+    }
+   },
+   "uses": [
+    {
+     "node": "LocalVarDef",
+     "name": "t",
+     "type": null
+    }
+   ],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "b"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "a"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "t"
+       }
+      ],
+      "value": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "b"
+       },
+       "index": {
+        "node": "Num",
+        "value": 0
+       }
+      }
+     },
+     {
+      "node": "ArrayAssign",
+      "target": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "b"
+       },
+       "index": {
+        "node": "Num",
+        "value": 0
+       }
+      },
+      "value": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "b"
+       },
+       "index": {
+        "node": "Num",
+        "value": 1
+       }
+      }
+     },
+     {
+      "node": "ArrayAssign",
+      "target": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "b"
+       },
+       "index": {
+        "node": "Num",
+        "value": 1
+       }
+      },
+      "value": {
+       "node": "Var",
+       "name": "t"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

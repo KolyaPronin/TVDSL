@@ -1,0 +1,13 @@
+swap(a: int, b: int) returns x: int, y: int
+ensures x == b and y == a
+{
+  x = b;
+  y = a;
+}
+
+twice(a: int, b: int) returns p: int, q: int
+{
+  p, q = swap(a, b);
+  assert p == b and q == a;
+  assume true;
+}
