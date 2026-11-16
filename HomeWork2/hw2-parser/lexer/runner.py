@@ -36,14 +36,14 @@ def accepts(dfa, s):
             return None
     return dfa.accept.get(state)
 
-
+# Вычисляется начало токена, вычисляется  строка и столбец , создается токен и передается в парсер
 def tokenize(dfa, text, keep_skip=False):
     """Самое длинное совпадение. Непокрытый символ -> Token('ERROR', ch, ...)."""
     starts = line_starts(text)
     out, pos, n = [], 0, len(text)
     while pos < n:
         ln, col = line_col(starts, pos)
-        if text[pos] == "\u2192":      # '→' (так импликация записана в funny.md и в примерах курса)
+        if text[pos] == "\u2192":      
             out.append(Token("ARROW", "\u2192", pos, ln, col))
             pos += 1
             continue

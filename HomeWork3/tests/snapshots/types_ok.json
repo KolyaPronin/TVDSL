@@ -1,0 +1,662 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Formula",
+   "name": "sorted",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]",
+     "ty": "int[]"
+    },
+    {
+     "node": "VarDef",
+     "name": "n",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "body": {
+    "node": "Quantifier",
+    "kind": "forall",
+    "var": {
+     "node": "VarDef",
+     "name": "i",
+     "type": "int",
+     "ty": "int"
+    },
+    "body": {
+     "node": "Logic",
+     "op": "or",
+     "left": {
+      "node": "Not",
+      "operand": {
+       "node": "Logic",
+       "op": "and",
+       "left": {
+        "node": "Compare",
+        "op": ">=",
+        "left": {
+         "node": "Var",
+         "name": "i",
+         "ty": "int"
+        },
+        "right": {
+         "node": "Num",
+         "value": 0,
+         "ty": "int"
+        },
+        "ty": "bool"
+       },
+       "right": {
+        "node": "Compare",
+        "op": "<",
+        "left": {
+         "node": "Var",
+         "name": "i",
+         "ty": "int"
+        },
+        "right": {
+         "node": "BinOp",
+         "op": "-",
+         "left": {
+          "node": "Var",
+          "name": "n",
+          "ty": "int"
+         },
+         "right": {
+          "node": "Num",
+          "value": 1,
+          "ty": "int"
+         },
+         "ty": "int"
+        },
+        "ty": "bool"
+       },
+       "ty": "bool"
+      },
+      "ty": "bool"
+     },
+     "right": {
+      "node": "Compare",
+      "op": "<=",
+      "left": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "a",
+        "ty": "int[]"
+       },
+       "index": {
+        "node": "Var",
+        "name": "i",
+        "ty": "int"
+       },
+       "ty": "int"
+      },
+      "right": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "a",
+        "ty": "int[]"
+       },
+       "index": {
+        "node": "BinOp",
+        "op": "+",
+        "left": {
+         "node": "Var",
+         "name": "i",
+         "ty": "int"
+        },
+        "right": {
+         "node": "Num",
+         "value": 1,
+         "ty": "int"
+        },
+        "ty": "int"
+       },
+       "ty": "int"
+      },
+      "ty": "bool"
+     },
+     "ty": "bool"
+    },
+    "ty": "bool"
+   },
+   "symbols": [
+    {
+     "name": "a",
+     "kind": "param",
+     "ty": "int[]",
+     "declared_at": [
+      2,
+      8
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "n",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      2,
+      18
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    }
+   ]
+  },
+  {
+   "node": "Function",
+   "name": "swap",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "x",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "y",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "p",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "q",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "p",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "y",
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "q",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "x",
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "x",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      5,
+      6
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "y",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      5,
+      14
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "p",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      5,
+      30
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "q",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      5,
+      38
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    }
+   ]
+  },
+  {
+   "node": "Function",
+   "name": "main",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]",
+     "ty": "int[]"
+    }
+   ],
+   "requires": {
+    "node": "Logic",
+    "op": "and",
+    "left": {
+     "node": "Compare",
+     "op": ">",
+     "left": {
+      "node": "Call",
+      "name": "length",
+      "args": [
+       {
+        "node": "Var",
+        "name": "a",
+        "ty": "int[]"
+       }
+      ],
+      "ty": "int"
+     },
+     "right": {
+      "node": "Num",
+      "value": 1,
+      "ty": "int"
+     },
+     "ty": "bool"
+    },
+    "right": {
+     "node": "FormulaRef",
+     "name": "sorted",
+     "args": [
+      {
+       "node": "Var",
+       "name": "a",
+       "ty": "int[]"
+      },
+      {
+       "node": "Call",
+       "name": "length",
+       "args": [
+        {
+         "node": "Var",
+         "name": "a",
+         "ty": "int[]"
+        }
+       ],
+       "ty": "int"
+      }
+     ],
+     "ty": "bool"
+    },
+    "ty": "bool"
+   },
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "r",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "ensures": {
+    "node": "Logic",
+    "op": "or",
+    "left": {
+     "node": "Compare",
+     "op": ">=",
+     "left": {
+      "node": "Var",
+      "name": "r",
+      "ty": "int"
+     },
+     "right": {
+      "node": "Num",
+      "value": 0,
+      "ty": "int"
+     },
+     "ty": "bool"
+    },
+    "right": {
+     "node": "Compare",
+     "op": "<",
+     "left": {
+      "node": "Var",
+      "name": "r",
+      "ty": "int"
+     },
+     "right": {
+      "node": "Num",
+      "value": 0,
+      "ty": "int"
+     },
+     "ty": "bool"
+    },
+    "ty": "bool"
+   },
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "x",
+        "ty": "int"
+       },
+       {
+        "node": "Var",
+        "name": "y",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Call",
+       "name": "swap",
+       "args": [
+        {
+         "node": "Index",
+         "base": {
+          "node": "Var",
+          "name": "a",
+          "ty": "int[]"
+         },
+         "index": {
+          "node": "Num",
+          "value": 0,
+          "ty": "int"
+         },
+         "ty": "int"
+        },
+        {
+         "node": "Index",
+         "base": {
+          "node": "Var",
+          "name": "a",
+          "ty": "int[]"
+         },
+         "index": {
+          "node": "Num",
+          "value": 1,
+          "ty": "int"
+         },
+         "ty": "int"
+        }
+       ],
+       "ty": "(int, int)"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "r",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "BinOp",
+       "op": "-",
+       "left": {
+        "node": "BinOp",
+        "op": "+",
+        "left": {
+         "node": "Call",
+         "name": "fact",
+         "args": [
+          {
+           "node": "Num",
+           "value": 3,
+           "ty": "int"
+          }
+         ],
+         "ty": "int"
+        },
+        "right": {
+         "node": "Var",
+         "name": "x",
+         "ty": "int"
+        },
+        "ty": "int"
+       },
+       "right": {
+        "node": "Var",
+        "name": "y",
+        "ty": "int"
+       },
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "a",
+     "kind": "param",
+     "ty": "int[]",
+     "declared_at": [
+      7,
+      6
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "r",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      7,
+      72
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "x",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      10,
+      3
+     ],
+     "declared_by": "assignment",
+     "annotated": false
+    },
+    {
+     "name": "y",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      10,
+      6
+     ],
+     "declared_by": "assignment",
+     "annotated": false
+    }
+   ]
+  },
+  {
+   "node": "Function",
+   "name": "fact",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "n",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "requires": {
+    "node": "Compare",
+    "op": ">=",
+    "left": {
+     "node": "Var",
+     "name": "n",
+     "ty": "int"
+    },
+    "right": {
+     "node": "Num",
+     "value": 0,
+     "ty": "int"
+    },
+    "ty": "bool"
+   },
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "r",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "If",
+      "cond": {
+       "node": "Compare",
+       "op": "==",
+       "left": {
+        "node": "Var",
+        "name": "n",
+        "ty": "int"
+       },
+       "right": {
+        "node": "Num",
+        "value": 0,
+        "ty": "int"
+       },
+       "ty": "bool"
+      },
+      "then_branch": {
+       "node": "Assign",
+       "targets": [
+        {
+         "node": "Var",
+         "name": "r",
+         "ty": "int"
+        }
+       ],
+       "value": {
+        "node": "Num",
+        "value": 1,
+        "ty": "int"
+       }
+      },
+      "else_branch": {
+       "node": "Assign",
+       "targets": [
+        {
+         "node": "Var",
+         "name": "r",
+         "ty": "int"
+        }
+       ],
+       "value": {
+        "node": "BinOp",
+        "op": "*",
+        "left": {
+         "node": "Var",
+         "name": "n",
+         "ty": "int"
+        },
+        "right": {
+         "node": "Call",
+         "name": "fact",
+         "args": [
+          {
+           "node": "BinOp",
+           "op": "-",
+           "left": {
+            "node": "Var",
+            "name": "n",
+            "ty": "int"
+           },
+           "right": {
+            "node": "Num",
+            "value": 1,
+            "ty": "int"
+           },
+           "ty": "int"
+          }
+         ],
+         "ty": "int"
+        },
+        "ty": "int"
+       }
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "n",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      14,
+      6
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "r",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      14,
+      38
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    }
+   ]
+  }
+ ]
+}

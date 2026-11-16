@@ -1,0 +1,16 @@
+// Формулы, кванторы, рекурсия, кортеж, обращение к функции, объявленной ниже
+sorted(a: int[], n: int) =>
+  forall(i: int | not (i >= 0 and i < n - 1) or a[i] <= a[i + 1]);
+
+swap(x: int, y: int) returns p: int, q: int { p = y; q = x; }
+
+main(a: int[]) requires length(a) > 1 and sorted(a, length(a)) returns r: int
+ensures r >= 0 or r < 0
+{
+  x, y = swap(a[0], a[1]);
+  r = fact(3) + x - y;
+}
+
+fact(n: int) requires n >= 0 returns r: int {
+  if (n == 0) r = 1; else r = n * fact(n - 1);
+}

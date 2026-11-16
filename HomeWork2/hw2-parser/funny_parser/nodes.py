@@ -1,10 +1,10 @@
-"""Узлы AST. Каждый узел: _fields (поля по порядку) и pos = (строка, столбец).
+"""Узлы AST. Каждый узел: _fields (поля по порядку) и pos = (line, col).
 Сравнение узлов (==) игнорирует pos, поэтому AST удобно сверять с эталоном."""
 
 
 class Node:
     _fields = ()
-
+# объявляется и сохраняется pos каждого узла AST.
     def __init__(self, *args, pos=None):
         if len(args) != len(self._fields):
             raise TypeError(f"{type(self).__name__}: нужно {len(self._fields)} аргументов {self._fields}")

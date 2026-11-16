@@ -1,0 +1,94 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "setfirst",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]",
+     "ty": "int[]"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int[]",
+     "ty": "int[]"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "b",
+        "ty": "int[]"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "a",
+       "ty": "int[]"
+      }
+     },
+     {
+      "node": "ArrayAssign",
+      "target": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "b",
+        "ty": "int[]"
+       },
+       "index": {
+        "node": "Num",
+        "value": 0,
+        "ty": "int"
+       },
+       "ty": "int"
+      },
+      "value": {
+       "node": "Num",
+       "value": 42,
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "a",
+     "kind": "param",
+     "ty": "int[]",
+     "declared_at": [
+      1,
+      10
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "b",
+     "kind": "return",
+     "ty": "int[]",
+     "declared_at": [
+      1,
+      27
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    }
+   ]
+  }
+ ]
+}
