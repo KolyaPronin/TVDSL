@@ -1,0 +1,439 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "demo",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int[]",
+     "ty": "int[]"
+    },
+    {
+     "node": "VarDef",
+     "name": "n",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "r",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int[]",
+     "ty": "int[]"
+    }
+   ],
+   "ensures": null,
+   "uses": [
+    {
+     "node": "LocalVarDef",
+     "name": "t",
+     "type": null,
+     "ty": "int"
+    },
+    {
+     "node": "LocalVarDef",
+     "name": "u",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "LocalVarDef",
+     "name": "w",
+     "type": null,
+     "ty": "int[]"
+    }
+   ],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "t",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Num",
+       "value": 1,
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "t",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "BinOp",
+       "op": "+",
+       "left": {
+        "node": "Var",
+        "name": "t",
+        "ty": "int"
+       },
+       "right": {
+        "node": "Num",
+        "value": 2,
+        "ty": "int"
+       },
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "u",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "a",
+        "ty": "int[]"
+       },
+       "index": {
+        "node": "Num",
+        "value": 0,
+        "ty": "int"
+       },
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "w",
+        "ty": "int[]"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "a",
+       "ty": "int[]"
+      }
+     },
+     {
+      "node": "ArrayAssign",
+      "target": {
+       "node": "Index",
+       "base": {
+        "node": "Var",
+        "name": "w",
+        "ty": "int[]"
+       },
+       "index": {
+        "node": "Num",
+        "value": 1,
+        "ty": "int"
+       },
+       "ty": "int"
+      },
+      "value": {
+       "node": "Var",
+       "name": "t",
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "b",
+        "ty": "int[]"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "w",
+       "ty": "int[]"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "i",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Num",
+       "value": 0,
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "r",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Num",
+       "value": 0,
+       "ty": "int"
+      }
+     },
+     {
+      "node": "While",
+      "cond": {
+       "node": "Compare",
+       "op": "<",
+       "left": {
+        "node": "Var",
+        "name": "i",
+        "ty": "int"
+       },
+       "right": {
+        "node": "Var",
+        "name": "n",
+        "ty": "int"
+       },
+       "ty": "bool"
+      },
+      "invariant": {
+       "node": "Compare",
+       "op": ">=",
+       "left": {
+        "node": "Var",
+        "name": "i",
+        "ty": "int"
+       },
+       "right": {
+        "node": "Num",
+        "value": 0,
+        "ty": "int"
+       },
+       "ty": "bool"
+      },
+      "body": {
+       "node": "Block",
+       "statements": [
+        {
+         "node": "Assign",
+         "targets": [
+          {
+           "node": "Var",
+           "name": "r",
+           "ty": "int"
+          }
+         ],
+         "value": {
+          "node": "BinOp",
+          "op": "+",
+          "left": {
+           "node": "Var",
+           "name": "r",
+           "ty": "int"
+          },
+          "right": {
+           "node": "Index",
+           "base": {
+            "node": "Var",
+            "name": "a",
+            "ty": "int[]"
+           },
+           "index": {
+            "node": "Var",
+            "name": "i",
+            "ty": "int"
+           },
+           "ty": "int"
+          },
+          "ty": "int"
+         }
+        },
+        {
+         "node": "Assign",
+         "targets": [
+          {
+           "node": "Var",
+           "name": "i",
+           "ty": "int"
+          }
+         ],
+         "value": {
+          "node": "BinOp",
+          "op": "+",
+          "left": {
+           "node": "Var",
+           "name": "i",
+           "ty": "int"
+          },
+          "right": {
+           "node": "Num",
+           "value": 1,
+           "ty": "int"
+          },
+          "ty": "int"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "r",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "BinOp",
+       "op": "+",
+       "left": {
+        "node": "BinOp",
+        "op": "+",
+        "left": {
+         "node": "Var",
+         "name": "r",
+         "ty": "int"
+        },
+        "right": {
+         "node": "Var",
+         "name": "u",
+         "ty": "int"
+        },
+        "ty": "int"
+       },
+       "right": {
+        "node": "Call",
+        "name": "length",
+        "args": [
+         {
+          "node": "Var",
+          "name": "w",
+          "ty": "int[]"
+         }
+        ],
+        "ty": "int"
+       },
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "a",
+     "kind": "param",
+     "ty": "int[]",
+     "declared_at": [
+      2,
+      6
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "n",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      2,
+      16
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "r",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      2,
+      32
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "b",
+     "kind": "return",
+     "ty": "int[]",
+     "declared_at": [
+      2,
+      40
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "t",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      3,
+      6
+     ],
+     "declared_by": "uses",
+     "annotated": false
+    },
+    {
+     "name": "u",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      3,
+      9
+     ],
+     "declared_by": "uses",
+     "annotated": true
+    },
+    {
+     "name": "w",
+     "kind": "local",
+     "ty": "int[]",
+     "declared_at": [
+      3,
+      17
+     ],
+     "declared_by": "uses",
+     "annotated": false
+    },
+    {
+     "name": "i",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      11,
+      3
+     ],
+     "declared_by": "assignment",
+     "annotated": false
+    }
+   ]
+  }
+ ]
+}

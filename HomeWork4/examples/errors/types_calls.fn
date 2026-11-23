@@ -1,0 +1,9 @@
+add(a: int[], n: int) returns p: int { p = n; }
+pair(n: int) returns p: int, q: int { p = n; q = n; }
+f(x: int) returns r: int {
+    r = add(x, 1);      // тип аргумента 1: ожидался int[]
+    r = nope(2);        // неизвестная функция
+    r = add(x);         // неверное число аргументов
+    r = pair(x) + 1;    // многозначный вызов внутри выражения
+    r = pair(x);        // кортеж присваивается одной переменной
+}

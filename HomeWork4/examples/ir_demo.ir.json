@@ -1,0 +1,388 @@
+{
+  "before": [
+    {
+      "kind": "function",
+      "name": "sum",
+      "params": [
+        "n"
+      ],
+      "returns": [
+        "r"
+      ],
+      "locals": [
+        {
+          "name": "n",
+          "kind": "param",
+          "ty": "int",
+          "declared_at": [
+            1,
+            5
+          ],
+          "declared_by": "parameter",
+          "annotated": true
+        },
+        {
+          "name": "r",
+          "kind": "return",
+          "ty": "int",
+          "declared_at": [
+            1,
+            21
+          ],
+          "declared_by": "returns",
+          "annotated": true
+        },
+        {
+          "name": "i",
+          "kind": "local",
+          "ty": "int",
+          "declared_at": [
+            1,
+            33
+          ],
+          "declared_by": "uses",
+          "annotated": true
+        },
+        {
+          "name": "acc",
+          "kind": "local",
+          "ty": "int",
+          "declared_at": [
+            1,
+            41
+          ],
+          "declared_by": "uses",
+          "annotated": true
+        }
+      ],
+      "blocks": [
+        {
+          "label": "entry",
+          "instructions": [
+            {
+              "op": "copy",
+              "dest": "i",
+              "args": [
+                0
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "acc",
+              "args": [
+                0
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "jump",
+            "target": "while_head1"
+          }
+        },
+        {
+          "label": "while_head1",
+          "instructions": [
+            {
+              "op": "compare_<=",
+              "dest": "%t1",
+              "args": [
+                "i",
+                "n"
+              ]
+            },
+            {
+              "op": "invariant",
+              "dest": null,
+              "args": [
+                "%t1"
+              ]
+            },
+            {
+              "op": "compare_<",
+              "dest": "%t2",
+              "args": [
+                "i",
+                "n"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "branch",
+            "cond": "%t2",
+            "true": "while_body2",
+            "false": "while_end3"
+          }
+        },
+        {
+          "label": "while_body2",
+          "instructions": [
+            {
+              "op": "bin+",
+              "dest": "%t3",
+              "args": [
+                "acc",
+                0
+              ]
+            },
+            {
+              "op": "bin+",
+              "dest": "%t4",
+              "args": [
+                "%t3",
+                "i"
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "acc",
+              "args": [
+                "%t4"
+              ]
+            },
+            {
+              "op": "bin+",
+              "dest": "%t5",
+              "args": [
+                "i",
+                1
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "i",
+              "args": [
+                "%t5"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "jump",
+            "target": "while_head1"
+          }
+        },
+        {
+          "label": "while_end3",
+          "instructions": [
+            {
+              "op": "copy",
+              "dest": "r",
+              "args": [
+                "acc"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "return",
+            "values": [
+              "r"
+            ]
+          }
+        }
+      ],
+      "temps": 5
+    }
+  ],
+  "after": [
+    {
+      "kind": "function",
+      "name": "sum",
+      "params": [
+        "n"
+      ],
+      "returns": [
+        "r"
+      ],
+      "locals": [
+        {
+          "name": "n",
+          "kind": "param",
+          "ty": "int",
+          "declared_at": [
+            1,
+            5
+          ],
+          "declared_by": "parameter",
+          "annotated": true
+        },
+        {
+          "name": "r",
+          "kind": "return",
+          "ty": "int",
+          "declared_at": [
+            1,
+            21
+          ],
+          "declared_by": "returns",
+          "annotated": true
+        },
+        {
+          "name": "i",
+          "kind": "local",
+          "ty": "int",
+          "declared_at": [
+            1,
+            33
+          ],
+          "declared_by": "uses",
+          "annotated": true
+        },
+        {
+          "name": "acc",
+          "kind": "local",
+          "ty": "int",
+          "declared_at": [
+            1,
+            41
+          ],
+          "declared_by": "uses",
+          "annotated": true
+        }
+      ],
+      "blocks": [
+        {
+          "label": "entry",
+          "instructions": [],
+          "terminator": {
+            "op": "jump",
+            "target": "while_head1"
+          }
+        },
+        {
+          "label": "while_head1",
+          "instructions": [
+            {
+              "op": "compare_<=",
+              "dest": "%t1",
+              "args": [
+                "i",
+                "n"
+              ]
+            },
+            {
+              "op": "invariant",
+              "dest": null,
+              "args": [
+                "%t1"
+              ]
+            },
+            {
+              "op": "compare_<",
+              "dest": "%t2",
+              "args": [
+                "i",
+                "n"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "branch",
+            "cond": "%t2",
+            "true": "while_body2",
+            "false": "while_end3"
+          }
+        },
+        {
+          "label": "while_body2",
+          "instructions": [
+            {
+              "op": "bin+",
+              "dest": "%t4",
+              "args": [
+                "acc",
+                "i"
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "acc",
+              "args": [
+                "%t4"
+              ]
+            },
+            {
+              "op": "bin+",
+              "dest": "%t5",
+              "args": [
+                "i",
+                1
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "i",
+              "args": [
+                "%t5"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "jump",
+            "target": "while_head1"
+          }
+        },
+        {
+          "label": "while_end3",
+          "instructions": [
+            {
+              "op": "copy",
+              "dest": "r",
+              "args": [
+                "acc"
+              ]
+            }
+          ],
+          "terminator": {
+            "op": "return",
+            "values": [
+              "r"
+            ]
+          }
+        }
+      ],
+      "temps": 4,
+      "cfg": {
+        "successors": {
+          "entry": [
+            "while_head1"
+          ],
+          "while_head1": [
+            "while_body2",
+            "while_end3"
+          ],
+          "while_body2": [
+            "while_head1"
+          ],
+          "while_end3": []
+        },
+        "predecessors": {
+          "entry": [],
+          "while_head1": [
+            "entry",
+            "while_body2"
+          ],
+          "while_body2": [
+            "while_head1"
+          ],
+          "while_end3": [
+            "while_head1"
+          ]
+        }
+      },
+      "allocation": {
+        "interference": {
+          "%t1": [],
+          "%t2": [],
+          "%t4": [],
+          "%t5": []
+        },
+        "colors": {
+          "%t1": 0,
+          "%t2": 0,
+          "%t4": 0,
+          "%t5": 0
+        },
+        "color_count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+ "node": "Module",
+ "items": [
+  {
+   "node": "Function",
+   "name": "swap",
+   "params": [
+    {
+     "node": "VarDef",
+     "name": "a",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "b",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "x",
+     "type": "int",
+     "ty": "int"
+    },
+    {
+     "node": "VarDef",
+     "name": "y",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "x",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "b",
+       "ty": "int"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "y",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Var",
+       "name": "a",
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "a",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      1,
+      6
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "b",
+     "kind": "param",
+     "ty": "int",
+     "declared_at": [
+      1,
+      13
+     ],
+     "declared_by": "parameter",
+     "annotated": true
+    },
+    {
+     "name": "x",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      1,
+      28
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "y",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      1,
+      35
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    }
+   ]
+  },
+  {
+   "node": "Function",
+   "name": "main",
+   "params": [],
+   "requires": null,
+   "returns": [
+    {
+     "node": "VarDef",
+     "name": "r",
+     "type": "int",
+     "ty": "int"
+    }
+   ],
+   "ensures": null,
+   "uses": [],
+   "body": {
+    "node": "Block",
+    "statements": [
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "x",
+        "ty": "int"
+       },
+       {
+        "node": "Var",
+        "name": "y",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "Call",
+       "name": "swap",
+       "args": [
+        {
+         "node": "Num",
+         "value": 1,
+         "ty": "int"
+        },
+        {
+         "node": "Num",
+         "value": 2,
+         "ty": "int"
+        }
+       ],
+       "ty": "(int, int)"
+      }
+     },
+     {
+      "node": "Assign",
+      "targets": [
+       {
+        "node": "Var",
+        "name": "r",
+        "ty": "int"
+       }
+      ],
+      "value": {
+       "node": "BinOp",
+       "op": "-",
+       "left": {
+        "node": "Var",
+        "name": "x",
+        "ty": "int"
+       },
+       "right": {
+        "node": "Var",
+        "name": "y",
+        "ty": "int"
+       },
+       "ty": "int"
+      }
+     }
+    ]
+   },
+   "symbols": [
+    {
+     "name": "r",
+     "kind": "return",
+     "ty": "int",
+     "declared_at": [
+      6,
+      16
+     ],
+     "declared_by": "returns",
+     "annotated": true
+    },
+    {
+     "name": "x",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      7,
+      5
+     ],
+     "declared_by": "assignment",
+     "annotated": false
+    },
+    {
+     "name": "y",
+     "kind": "local",
+     "ty": "int",
+     "declared_at": [
+      7,
+      8
+     ],
+     "declared_by": "assignment",
+     "annotated": false
+    }
+   ]
+  }
+ ]
+}
