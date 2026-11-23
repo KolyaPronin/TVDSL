@@ -1,7 +1,14 @@
 """Block-local optimization passes for three-address IR."""
 from copy import deepcopy
 
-PURE={"bin+","bin-","bin*","bin/","unary-","compare_==","compare_!=","compare_<","compare_<=","compare_>","compare_>=","not","logic_and","logic_or","logic_->","copy","load_index"}
+PURE={"bin+","bin-","bin*","unary-","compare_==","compare_!=","compare_<","compare_<=","compare_>","compare_>=","not","logic_and","logic_or","logic_->","copy"}
+FOLDABLE=PURE | {"bin/","load_index"}
+CSEABLE=FOLDABLE
+
+def _trunc_div(x, y):
+    """Integer division rounded toward zero (as in JVM integer division)."""
+    q=abs(x)//abs(y)
+    return -q if (x < 0) != (y < 0) else q
 
 def optimize(fn, constant_folding=True, algebraic=True, dce=True, cse=False):
     """Run block-local constant propagation/folding, algebraic identities and DCE."""
@@ -21,7 +28,12 @@ def optimize(fn, constant_folding=True, algebraic=True, dce=True, cse=False):
             op=ins["op"]; a=ins["args"]; dest=ins.get("dest")
             if op=="copy" and dest:
                 val=a[0]
-                if isinstance(val,(int,bool)): const[dest]=val; continue
+                if isinstance(val,(int,bool)):
+                    const[dest]=val
+                    if dest.startswith("%t"):
+                        continue
+                    rewritten.append(ins)
+                    continue
                 const.pop(dest,None)
             if algebraic and dest and op.startswith("bin") and len(a)==2:
                 x,y=a; simp=None
@@ -37,10 +49,10 @@ def optimize(fn, constant_folding=True, algebraic=True, dce=True, cse=False):
                         aliases[dest]=simp
                         continue
                     ins={"op":"copy","dest":dest,"args":[simp]}; op="copy"; a=ins["args"]
-            if constant_folding and dest and op in PURE and a and all(isinstance(x,(int,bool)) for x in a):
+            if constant_folding and dest and op in FOLDABLE and a and all(isinstance(x,(int,bool)) for x in a):
                 try:
                     x=a[0]; y=a[1] if len(a)>1 else None
-                    val={"bin+":lambda:x+y,"bin-":lambda:x-y,"bin*":lambda:x*y,"bin/":lambda:x//y,
+                    val={"bin+":lambda:x+y,"bin-":lambda:x-y,"bin*":lambda:x*y,"bin/":lambda:_trunc_div(x,y),
                          "unary-":lambda:-x,"compare_==":lambda:x==y,"compare_!=":lambda:x!=y,
                          "compare_<":lambda:x<y,"compare_<=":lambda:x<=y,"compare_>":lambda:x>y,
                          "compare_>=":lambda:x>=y,"not":lambda:not x,"logic_and":lambda:x and y,
@@ -51,7 +63,7 @@ def optimize(fn, constant_folding=True, algebraic=True, dce=True, cse=False):
             if dest:
                 const.pop(dest,None)
                 aliases.pop(dest,None)
-                if cse and op in PURE:
+                if cse and op in CSEABLE:
                     key=(op,tuple(a))
                     if key in available: ins={"op":"copy","dest":dest,"args":[available[key]]}
                     else: available[key]=dest

@@ -28,6 +28,11 @@ def allocate(fn):
         for ins in reversed(seq):
             ds=([ins["dest"]] if ins.get("dest") else [])+ins.get("dests",[])
             for d in ds:
+                # Source variables already have storage; this allocator colors
+                # only compiler-generated temporaries.
+                if not isinstance(d, str) or not d.startswith("%t"):
+                    live.discard(d)
+                    continue
                 for x in live:
                     if x!=d: edges[d].add(x); edges[x].add(d)
                 live.discard(d)

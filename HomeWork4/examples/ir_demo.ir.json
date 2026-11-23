@@ -60,10 +60,18 @@
           "label": "entry",
           "instructions": [
             {
+              "op": "bin-",
+              "dest": "%t1",
+              "args": [
+                1,
+                1
+              ]
+            },
+            {
               "op": "copy",
               "dest": "i",
               "args": [
-                0
+                "%t1"
               ]
             },
             {
@@ -84,7 +92,7 @@
           "instructions": [
             {
               "op": "compare_<=",
-              "dest": "%t1",
+              "dest": "%t2",
               "args": [
                 "i",
                 "n"
@@ -94,12 +102,12 @@
               "op": "invariant",
               "dest": null,
               "args": [
-                "%t1"
+                "%t2"
               ]
             },
             {
               "op": "compare_<",
-              "dest": "%t2",
+              "dest": "%t3",
               "args": [
                 "i",
                 "n"
@@ -108,7 +116,7 @@
           ],
           "terminator": {
             "op": "branch",
-            "cond": "%t2",
+            "cond": "%t3",
             "true": "while_body2",
             "false": "while_end3"
           }
@@ -118,7 +126,7 @@
           "instructions": [
             {
               "op": "bin+",
-              "dest": "%t3",
+              "dest": "%t4",
               "args": [
                 "acc",
                 0
@@ -126,9 +134,9 @@
             },
             {
               "op": "bin+",
-              "dest": "%t4",
+              "dest": "%t5",
               "args": [
-                "%t3",
+                "%t4",
                 "i"
               ]
             },
@@ -136,12 +144,12 @@
               "op": "copy",
               "dest": "acc",
               "args": [
-                "%t4"
+                "%t5"
               ]
             },
             {
               "op": "bin+",
-              "dest": "%t5",
+              "dest": "%t6",
               "args": [
                 "i",
                 1
@@ -151,7 +159,7 @@
               "op": "copy",
               "dest": "i",
               "args": [
-                "%t5"
+                "%t6"
               ]
             }
           ],
@@ -179,7 +187,7 @@
           }
         }
       ],
-      "temps": 5
+      "temps": 6
     }
   ],
   "after": [
@@ -241,7 +249,22 @@
       "blocks": [
         {
           "label": "entry",
-          "instructions": [],
+          "instructions": [
+            {
+              "op": "copy",
+              "dest": "i",
+              "args": [
+                0
+              ]
+            },
+            {
+              "op": "copy",
+              "dest": "acc",
+              "args": [
+                0
+              ]
+            }
+          ],
           "terminator": {
             "op": "jump",
             "target": "while_head1"
@@ -252,7 +275,7 @@
           "instructions": [
             {
               "op": "compare_<=",
-              "dest": "%t1",
+              "dest": "%t2",
               "args": [
                 "i",
                 "n"
@@ -262,12 +285,12 @@
               "op": "invariant",
               "dest": null,
               "args": [
-                "%t1"
+                "%t2"
               ]
             },
             {
               "op": "compare_<",
-              "dest": "%t2",
+              "dest": "%t3",
               "args": [
                 "i",
                 "n"
@@ -276,7 +299,7 @@
           ],
           "terminator": {
             "op": "branch",
-            "cond": "%t2",
+            "cond": "%t3",
             "true": "while_body2",
             "false": "while_end3"
           }
@@ -286,7 +309,7 @@
           "instructions": [
             {
               "op": "bin+",
-              "dest": "%t4",
+              "dest": "%t5",
               "args": [
                 "acc",
                 "i"
@@ -296,12 +319,12 @@
               "op": "copy",
               "dest": "acc",
               "args": [
-                "%t4"
+                "%t5"
               ]
             },
             {
               "op": "bin+",
-              "dest": "%t5",
+              "dest": "%t6",
               "args": [
                 "i",
                 1
@@ -311,7 +334,7 @@
               "op": "copy",
               "dest": "i",
               "args": [
-                "%t5"
+                "%t6"
               ]
             }
           ],
@@ -370,16 +393,16 @@
       },
       "allocation": {
         "interference": {
-          "%t1": [],
           "%t2": [],
-          "%t4": [],
-          "%t5": []
+          "%t3": [],
+          "%t5": [],
+          "%t6": []
         },
         "colors": {
-          "%t1": 0,
           "%t2": 0,
-          "%t4": 0,
-          "%t5": 0
+          "%t3": 0,
+          "%t5": 0,
+          "%t6": 0
         },
         "color_count": 1
       }
