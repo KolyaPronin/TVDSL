@@ -1,0 +1,29 @@
+-- Request/response protocol, Kripke structure from practice P09 (part B).
+-- Original model, used to justify existential CTL claims (witnesses / absence of a path).
+MODULE main
+VAR
+  st : {s0, s1, s2, s3};
+ASSIGN
+  init(st) := s0;
+  next(st) := case
+    st = s0 : s1;            -- idle  -> request
+    st = s1 : {s1, s2};      -- req   -> req (waits) or ack
+    st = s2 : s0;            -- ack   -> idle
+    st = s3 : s3;            -- error (unreachable from s0 in the original model)
+  esac;
+DEFINE
+  idle  := st = s0;
+  req   := st = s1;
+  ack   := st = s2;
+  error := st = s3;
+
+-- W1  EF ack is true: AG !ack is false, and NuSMV's counterexample to it is the WITNESS path s0 s1 s2
+SPEC AG !ack
+-- W2  EX ack is false in s0: no successor of s0 satisfies ack
+SPEC !EX ack
+-- W3  E[idle U ack] is false in s0: no path idle,...,idle,ack exists
+SPEC !E [ idle U ack ]
+-- W4  EG req is false in s0: s0 is not a req state, so no path stays in req forever
+SPEC !EG req
+-- W5  EF error is false: no path leads to the error state
+SPEC !EF error

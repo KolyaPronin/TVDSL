@@ -1,0 +1,14 @@
+digraph "models/rr_orig.smv" {
+  rankdir=LR;
+  node [shape=ellipse, fontname=Helvetica];
+  s0 [label="s0\nidle", peripheries=2];
+  s1 [label="s1\nreq"];
+  s2 [label="s2\nack"];
+  s3 [label="s3\nerror", style=dashed, color=gray50, fontcolor=gray50];
+  start [shape=point]; start -> s0;
+  s0 -> s1;
+  s1 -> s1;
+  s1 -> s2;
+  s2 -> s0;
+  s3 -> s3 [color=gray50];
+}

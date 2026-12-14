@@ -1,0 +1,48 @@
+// Branching example: absolute value.
+abs_value(x: int) returns r: int
+ensures r >= 0 and (r == x or r == -x)
+{
+    if (x >= 0) {
+        r = x;
+    } else {
+        r = -x;
+    }
+}
+
+// Branching example: maximum of two integers.
+max2(x: int, y: int) returns r: int
+ensures r >= x and r >= y and (r == x or r == y)
+{
+    if (x >= y) {
+        r = x;
+    } else {
+        r = y;
+    }
+}
+
+// Sum 0 + 1 + ... + (n - 1), using a loop invariant.
+sum0(n: int) requires n >= 0 returns r: int
+ensures 2 * r == n * (n - 1)
+uses i: int, acc: int
+{
+    i = 0;
+    acc = 0;
+    while (i < n) invariant 0 <= i and i <= n and 2 * acc == i * (i - 1) {
+        acc = acc + i;
+        i = i + 1;
+    }
+    r = acc;
+}
+
+// Count down to zero while counting the performed steps.
+count_steps(n: int) requires n >= 0 returns r: int
+ensures r == n
+uses x: int
+{
+    x = n;
+    r = 0;
+    while (x > 0) invariant x >= 0 and x + r == n {
+        x = x - 1;
+        r = r + 1;
+    }
+}

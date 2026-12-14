@@ -1,0 +1,32 @@
+-- Request/response protocol, Kripke structure from practice P09 (part B).
+-- Fixed model (P09 exercise 6): the s1 -> s1 transition is removed.
+MODULE main
+VAR
+  st : {s0, s1, s2, s3};
+ASSIGN
+  init(st) := s0;
+  next(st) := case
+    st = s0 : s1;            -- idle  -> request
+    st = s1 : s2;            -- req   -> ack (no waiting loop)
+    st = s2 : s0;            -- ack   -> idle
+    st = s3 : s3;            -- error (unreachable from s0 in the original model)
+  esac;
+DEFINE
+  idle  := st = s0;
+  req   := st = s1;
+  ack   := st = s2;
+  error := st = s3;
+
+-- P1  safety   : the error state is never reached (CTL and LTL forms)
+SPEC    AG !error
+LTLSPEC G !error
+-- P2  safety   : after an acknowledgement the system returns to idle
+LTLSPEC G (ack -> X idle)
+-- P3  safety   : a pending request is never dropped (next step: still req, or ack)
+LTLSPEC G (req -> X (req | ack))
+-- P4  liveness : every request is eventually acknowledged (LTL response pattern)
+LTLSPEC G (req -> F ack)
+-- P5  liveness : the same requirement in CTL
+SPEC    AG (req -> AF ack)
+-- P6  reachability (existential CTL): an acknowledgement is reachable
+SPEC    EF ack
